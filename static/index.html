@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a1119" />
+  <title>ConnectX | Secure Team Chat</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main id="auth-view" class="auth-shell">
+    <section class="auth-card">
+      <div class="brand-mark">C<span>×</span></div>
+      <div class="eyebrow">YOUR NETWORK, YOUR CONVERSATION</div>
+      <h1 id="auth-title">Welcome back</h1>
+      <p class="muted" id="auth-subtitle">Sign in to continue to your ConnectX workspace.</p>
+      <div class="auth-tabs">
+        <button class="tab active" id="login-tab" type="button">Sign in</button>
+        <button class="tab" id="register-tab" type="button">Create account</button>
+      </div>
+      <form id="auth-form" autocomplete="on">
+        <label for="username">USERNAME</label>
+        <input id="username" name="username" type="text" placeholder="e.g. tusa_01" minlength="3" maxlength="20" autocomplete="username" required />
+        <label for="password">PASSWORD</label>
+        <input id="password" name="password" type="password" placeholder="At least 8 characters" minlength="8" maxlength="128" autocomplete="current-password" required />
+        <p id="password-hint" class="field-hint hidden">Use at least 8 characters for your password.</p>
+        <button class="primary-btn" id="auth-submit" type="submit"><span>Sign in</span><b>→</b></button>
+      </form>
+      <div id="auth-message" class="notice hidden" role="status"></div>
+      <div class="auth-foot"><span class="status-dot"></span> Protected account access <span class="foot-divider">·</span> TCP server on port 5001</div>
+    </section>
+    <p class="copyright">CONNECTX WEB 2.0 <span>•</span> SOCKET PROGRAMMING PROJECT</p>
+  </main>
+
+  <main id="chat-view" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="side-brand"><div class="mini-mark">C</div><div><strong>ConnectX</strong><small>REAL-TIME CHAT NETWORK</small></div></div>
+      <div class="server-card"><div class="server-label"><span class="status-dot"></span> SERVER STATUS</div><strong id="server-status">Checking connection...</strong><small>TCP Core · Port 5001</small></div>
+      <div class="side-section-title">WORKSPACE</div>
+      <div class="channel-item"><span class="hash">#</span><span>General Chat</span><span class="live-pill">LIVE</span></div>
+      <div class="side-section-title members-heading">ONLINE MEMBERS <span id="member-count">0</span></div>
+      <div id="members-list" class="members-list"></div>
+      <div class="sidebar-bottom"><div class="avatar" id="self-avatar">?</div><div class="self-info"><strong id="self-name">User</strong><small>Signed in</small></div><button id="logout-btn" class="logout-btn" title="Sign out" type="button">↗</button></div>
+    </aside>
+    <section class="chat-main">
+      <header class="chat-header"><div><div class="eyebrow">CHANNEL / PUBLIC ROOM</div><h2><span>#</span> general</h2></div><div class="header-right"><span class="connection-indicator"><i></i> TCP SOCKET CONNECTED</span><button id="details-btn" class="details-btn" type="button">Connection details</button></div></header>
+      <div id="connection-details" class="details-panel hidden"><b>Connection architecture</b><span>Browser → HTTP REST API (8000) → Python TCP Socket Server (5001)</span><span id="detail-user">Authenticated user: —</span></div>
+      <div id="messages" class="messages-area">
+        <div class="welcome-banner"><div class="welcome-icon">✳</div><div><strong>Welcome to ConnectX</strong><p>A multi-client chat powered by Python TCP sockets and account authentication.</p></div></div>
+        <div class="conversation-start"><span></span> THIS IS THE BEGINNING OF THE CONVERSATION <span></span></div>
+      </div>
+      <form id="message-form" class="composer"><input id="message-input" type="text" maxlength="1000" placeholder="Message #general..." autocomplete="off" required /><button class="send-btn" type="submit" aria-label="Send message">↑</button></form>
+      <div class="composer-hint">Messages are distributed through the ConnectX TCP server.</div>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
